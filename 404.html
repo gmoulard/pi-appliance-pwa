@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pi-appliance a déménagé</title>
+<link rel="canonical" href="https://www.pi-appliance.com/app/">
+<script>
+  // L'application est maintenant sur https://www.pi-appliance.com/app/.
+  // On garde le fragment (#add?…) que donnent les codes QR des Pi en 0.2.9 ou avant.
+  location.replace("https://www.pi-appliance.com/app/" + location.hash);
+</script>
+</head>
+<body>
+<p>L'application Pi-appliance est maintenant sur
+<a id="lien" href="https://www.pi-appliance.com/app/">www.pi-appliance.com/app/</a>.</p>
+<script>document.getElementById("lien").href += location.hash;</script>
+</body>
+</html>

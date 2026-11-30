@@ -1,155 +1,20 @@
-<!DOCTYPE html>
-<!--
-This file is part of pi-appliance-pwa <https://github.com/gmoulard/pi-appliance-pwa>.
-Copyright (c) 2026 Guillaume Moulard.
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU Affero General Public License as published
-by the Free Software Foundation, version 3.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Affero General Public License for more details.
-
-You should have received a copy of the GNU Affero General Public License
-along with this program.  If not, see <https://www.gnu.org/licenses/>.
--->
-<html lang="fr" dir="ltr">
+<!doctype html>
+<html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C71F5D">
-<meta name="description" content="La documentation de pi-appliance dans la poche, même sans réseau.">
-<title>pi-appliance</title>
-<link rel="icon" href="icones/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="app.css">
-<script src="textes.js" defer></script>
-<script src="app.js" defer></script>
-<script src="cle.js" defer></script>
-<script src="lecteur.js" defer></script>
-<script src="mespi.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pi-appliance a déménagé</title>
+<link rel="canonical" href="https://www.pi-appliance.com/app/">
+<script>
+  // L'application est maintenant sur https://www.pi-appliance.com/app/.
+  // On garde le fragment (#add?…) que donnent les codes QR des Pi en 0.2.9 ou avant.
+  location.replace("https://www.pi-appliance.com/app/" + location.hash);
+</script>
 </head>
 <body>
-<header class="entete">
-<a class="marque" href="index.html"><img src="icones/symbole.svg" alt="" width="40" height="40"><span class="wordmark"><b>pi</b>-appliance</span></a>
-<details class="menu">
-<summary class="bouton secondaire petit" data-t="menu">Menu</summary>
-<nav>
-<a href="./" data-t="menu.mespi">Mes Pi</a>
-<a href="#ajouter" data-t="menu.ajouter">Ajouter un Pi</a>
-<a href="doc/index.html" data-t="menu.doc">Documentation</a>
-<button type="button" id="menu-installer" data-t="menu.installer">Installer l'application</button>
-<a href="confidentialite.html" data-t="menu.confidentialite">Confidentialité</a>
-</nav>
-</details>
-</header>
-
-<main class="accueil">
-<section id="vue-accueil">
-<h1 data-t="accueil.titre">Bienvenue</h1>
-<p data-t="accueil.intro">Votre Raspberry Pi pi-appliance, dans la poche.</p>
-
-<a class="carte choix" href="#scanner">
-<strong data-t="accueil.scanner">Scanner le code de mon Pi</strong>
-<span data-t="accueil.scanner.detail">Dans la console, « Mon Pi » montre un code QR : visez-le avec le téléphone.</span>
-</a>
-
-<a class="carte choix" href="#ajouter">
-<strong data-t="accueil.ajouter">Ajouter mon Pi</strong>
-<span data-t="accueil.ajouter.detail">Pour l'ouvrir d'un seul geste, à la maison ou sur internet.</span>
-</a>
-
-<a class="carte choix" href="doc/index.html">
-<strong data-t="accueil.doc">Lire la documentation</strong>
-<span data-t="accueil.doc.detail">Premier démarrage, Wi-Fi, mot de passe oublié… lisible même sans réseau.</span>
-</a>
-</section>
-
-<section id="vue-mespi" hidden>
-<h1 data-t="mespi.titre">Mes Pi</h1>
-<div class="note" id="reseau-local" hidden>
-<p data-t="reseau.explication">Pour voir si vos Pi répondent à la maison, l'application doit pouvoir parler aux appareils de votre réseau. Chrome va vous demander l'autorisation : acceptez-la.</p>
-<button type="button" class="bouton secondaire" id="reseau-local-verifier" data-t="reseau.verifier">Vérifier à la maison</button>
-</div>
-<ul id="liste-pi" class="liste-pi"></ul>
-</section>
-
-<section id="vue-ajouter" hidden>
-<h1 data-t="ajouter.titre">Ajouter un Pi</h1>
-<p class="actions">
-<a class="bouton" href="#scanner" data-t="ajouter.scanner">Scanner le code QR de la console</a>
-<a class="bouton secondaire" href="#chercher" data-t="ajouter.chercher">Chercher à la maison</a>
-</p>
-<p data-t="ajouter.ou">Ou écrivez son nom, ou seulement son adresse sur internet :</p>
-<form id="form-ajouter" class="formulaire" novalidate>
-<label for="ajouter-maison" data-t="ajouter.maison">Nom du Pi ou son adresse à la maison</label>
-<input id="ajouter-maison" name="maison" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="pi-appliance-1a2b">
-<p class="aide" data-t="ajouter.maison.aide">Le nom choisi dans la console (par exemple salon), ou son adresse IP (par exemple 192.168.1.196), donnée par la liste des appareils de votre box.</p>
-<label for="ajouter-internet" data-t="ajouter.internet">Adresse sur internet (si vous en avez une)</label>
-<input id="ajouter-internet" name="internet" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="salon.pi-appliance.com">
-<p class="aide" data-t="ajouter.internet.aide">Écrite seule, l'application demande au Pi son nom et ses services.</p>
-<p class="note erreur" id="ajouter-message" role="alert" hidden></p>
-<p class="actions">
-<button type="submit" class="bouton" data-t="ajouter.valider">Ajouter</button>
-<button type="button" class="bouton secondaire" data-retour data-t="annuler">Annuler</button>
-</p>
-</form>
-</section>
-
-<section id="vue-chercher" hidden>
-<h1 data-t="chercher.titre">Chercher à la maison</h1>
-<p data-t="chercher.explication">L'application essaie les noms qu'elle connaît : ceux de votre liste et pi-appliance.local. Un téléphone ne peut pas lister les appareils du réseau : un Pi dont elle ne connaît pas le nom ne sera pas trouvé.</p>
-<ul class="limites">
-<li data-t="chercher.limite.nouveau">Pour un nouveau Pi, utilisez le code QR de sa console, ou cherchez-le dans la liste des appareils de votre box.</li>
-<li data-t="chercher.limite.certificat">Un Pi n'est trouvé que si vous avez déjà accepté l'alerte du certificat de sa console dans ce navigateur. Sinon, il semble absent même s'il est là.</li>
-<li data-t="chercher.limite.chrome">Chrome va vous demander d'autoriser l'accès aux appareils de votre réseau : acceptez-le, sinon rien ne pourra être trouvé.</li>
-</ul>
-<p class="actions">
-<button type="button" class="bouton" id="chercher-lancer" data-t="chercher.lancer">Lancer la recherche</button>
-<button type="button" class="bouton secondaire" data-retour data-t="retour">Retour</button>
-</p>
-<p id="chercher-etat" role="status" aria-live="polite"></p>
-<ul id="chercher-resultats" class="liste-pi"></ul>
-</section>
-
-<section id="vue-scanner" hidden>
-<h1 data-t="scanner.titre">Scanner le code QR</h1>
-<p data-t="scanner.explication">Dans la console du Pi, ouvrez « Mon Pi » : la carte « Application mobile » montre un code QR. Visez-le avec le téléphone.</p>
-<div class="camera"><video id="scanner-video" autoplay muted playsinline></video></div>
-<p id="scanner-etat" class="note" role="status" aria-live="polite" hidden></p>
-<p class="actions">
-<a class="bouton secondaire" href="#ajouter" data-t="scanner.main">Écrire son nom à la place</a>
-<button type="button" class="bouton secondaire" data-retour data-t="annuler">Annuler</button>
-</p>
-</section>
-
-<section id="vue-lien" hidden>
-<h1 data-t="lien.titre">Ajouter ce Pi ?</h1>
-<div id="lien-details" class="carte fiche-pi"></div>
-<p class="actions">
-<button type="button" class="bouton" id="lien-ajouter" data-t="lien.ajouter">Ajouter à mes Pi</button>
-<button type="button" class="bouton secondaire" data-retour data-t="annuler">Annuler</button>
-</p>
-</section>
-</main>
-
-<dialog id="installer" aria-labelledby="installer-titre">
-<h2 id="installer-titre" data-t="installer.titre">Mettre l'application sur l'écran d'accueil</h2>
-<p id="installer-deja" hidden data-t="installer.deja">L'application est déjà installée sur ce téléphone.</p>
-<p data-t="installer.android">Sur Android, avec Chrome : touchez le bouton ci-dessous, ou le menu ⋮ puis « Ajouter à l'écran d'accueil ».</p>
-<p><button type="button" class="bouton" id="installer-bouton" hidden data-t="installer.bouton">Installer</button></p>
-<p data-t="installer.firefox">Sur Android, avec Firefox : touchez le menu ⋮ puis « Ajouter à l'écran d'accueil » (ou « Installer »).</p>
-<p data-t="installer.iphone">Sur iPhone, avec Safari : touchez « Partager » (le carré avec une flèche), puis « Sur l'écran d'accueil ».</p>
-<p><button type="button" class="bouton secondaire" id="installer-fermer" data-t="fermer">Fermer</button></p>
-</dialog>
-
-<footer class="pied">
-<span id="version-doc"></span>
-<span id="version-app"></span>
-<span><a href="https://github.com/gmoulard/pi-appliance-pwa/blob/main/LICENSE" rel="noopener" data-t="pied.licence">Logiciel libre, licence AGPL-3.0</a> · <a href="https://github.com/gmoulard/pi-appliance-pwa" rel="noopener" data-t="pied.source">Code source</a></span>
-</footer>
+<p>L'application Pi-appliance est maintenant sur
+<a id="lien" href="https://www.pi-appliance.com/app/">www.pi-appliance.com/app/</a>.</p>
+<script>document.getElementById("lien").href += location.hash;</script>
 </body>
 </html>
